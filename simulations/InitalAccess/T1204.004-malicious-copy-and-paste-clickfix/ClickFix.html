@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Click to Copy</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f4f4f9;
+      color: #333;
+      cursor: pointer;
+      user-select: none;
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #2e7d32;
+      opacity: 0;
+      transition: opacity 0.2s ease-in-out;
+    }
+    .status.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Click anywhere on this page</h2>
+  <p>The command will be copied to your clipboard.</p>
+  <div id="status" class="status">Copied to clipboard!</div>
+
+  <script>
+    // Replace this with the specific command or text you want to copy
+    const commandToCopy = 'echo "Hello, World!"';
+    const statusEl = document.getElementById('status');
+
+    document.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(commandToCopy);
+        
+        // Show visual confirmation
+        statusEl.textContent = `Copied: ${commandToCopy}`;
+        statusEl.classList.add('visible');
+        
+        setTimeout(() => {
+          statusEl.classList.remove('visible');
+        }, 2000);
+      } catch (err) {
+        console.error('Failed to copy text: ', err);
+      }
+    });
+  </script>
+
+</body>
+</html>
